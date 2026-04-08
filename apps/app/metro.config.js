@@ -16,6 +16,10 @@ const config = {
       path.resolve(__dirname, 'node_modules'),
       path.resolve(monorepoRoot, 'node_modules'),
     ],
+    extraNodeModules: {
+      react: path.resolve(monorepoRoot, 'node_modules/react'),
+      'react-native': path.resolve(monorepoRoot, 'node_modules/react-native'),
+    },
   },
 };
 
