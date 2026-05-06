@@ -1,8 +1,8 @@
 # Build from monorepo root:
 #   docker build -f apps/api/Dockerfile .
 #
-# Fly deploy from repo root, e.g.:
-#   fly deploy --config apps/api/fly.toml
+# Fly deploy from repo root (context must be monorepo root for COPY + turbo prune):
+#   flyctl deploy . --remote-only --config apps/api/fly.toml
 
 ARG NODE_VERSION=22
 

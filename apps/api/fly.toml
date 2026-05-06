@@ -1,8 +1,14 @@
+# Deploy from the monorepo root (parent of apps/), not from apps/api:
+#   flyctl deploy . --config apps/api/fly.toml
+# Otherwise the build context becomes apps/api and dockerfile "apps/api/Dockerfile"
+# resolves to apps/api/apps/api/Dockerfile (missing).
+#
+# App name must match your Fly app (fly apps list).
 app = "new-native-app-api"
 primary_region = "ams"
 
 [build]
-  dockerfile = "apps/api/Dockerfile"
+  dockerfile = "../api/Dockerfile"
 
 [http_service]
   internal_port = 8080

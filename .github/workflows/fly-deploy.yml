@@ -18,6 +18,8 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Deploy
-        run: flyctl deploy --remote-only --config apps/api/fly.toml
+        # First arg `.` = Docker build context (repo root). Required so
+        # `dockerfile = "apps/api/Dockerfile"` resolves correctly for turbo prune.
+        run: flyctl deploy . --remote-only --config apps/api/fly.toml
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
