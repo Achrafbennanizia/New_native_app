@@ -1,0 +1,35 @@
+# Canonical Fly config for this monorepo (Docker context = repo root).
+#
+# From repo root (recommended):
+#   fly deploy --config fly.api.toml
+#   # or explicitly:
+#   fly deploy . --remote-only --config fly.api.toml
+#
+# If your shell cwd is apps/api, use parent as context:
+#   fly deploy .. --config fly.api.toml
+#
+# Do NOT run: fly deploy apps/api  (context becomes apps/api and paths break.)
+
+app = "new-native-app-api"
+primary_region = "ams"
+
+[build]
+  dockerfile = "apps/api/Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  memory = "512mb"
+  cpus = 1

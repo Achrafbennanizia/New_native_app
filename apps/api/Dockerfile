@@ -32,4 +32,4 @@ COPY --from=builder /app .
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "npx prisma migrate deploy --schema packages/db/schema.prisma && node apps/api/dist/index.js"]
+CMD ["sh", "-c", "node apps/api/dist/index.js"]

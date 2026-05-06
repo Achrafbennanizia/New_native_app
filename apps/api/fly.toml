@@ -1,14 +1,22 @@
-# Deploy from the monorepo root (parent of apps/), not from apps/api:
-#   flyctl deploy . --config apps/api/fly.toml
-# Otherwise the build context becomes apps/api and dockerfile "apps/api/Dockerfile"
-# resolves to apps/api/apps/api/Dockerfile (missing).
+# This file matches ../fly.api.toml. Use either config, but the Docker BUILD CONTEXT
+# must be the monorepo root (where package.json + turbo.json live), not apps/api.
 #
-# App name must match your Fly app (fly apps list).
+# Correct — from repo root:
+#   fly deploy --config fly.api.toml
+#   fly deploy . --config apps/api/fly.toml
+#
+# Correct — from apps/api directory:
+#   fly deploy .. --config fly.api.toml
+#
+# Wrong (doubles paths to apps/api/apps/api/Dockerfile):
+#   fly deploy apps/api
+#   cd apps/api && fly deploy --config fly.toml
+
 app = "new-native-app-api"
 primary_region = "ams"
 
 [build]
-  dockerfile = "../api/Dockerfile"
+  dockerfile = "apps/api/Dockerfile"
 
 [http_service]
   internal_port = 8080

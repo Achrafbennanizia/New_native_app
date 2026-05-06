@@ -1,8 +1,6 @@
 import express, { NextFunction, Request, Response } from 'express';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '@prisma/client';
-//import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
-//import path from 'path';
+import { PrismaClient } from '../../../packages/db/generated/client';
 import pg from 'pg';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';

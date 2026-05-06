@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "ts-node src/index.ts",
+    "dev": "DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@localhost:5432/app} JWT_SECRET=${JWT_SECRET:-dev-only-change-me} ts-node src/index.ts",
     "build": "prisma generate --schema ../../packages/db/schema.prisma && tsc",
     "start": "node dist/index.js",
     "lint": "tsc --noEmit",
