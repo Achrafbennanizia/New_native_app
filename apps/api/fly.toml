@@ -1,37 +1,30 @@
-# This file matches ../fly.api.toml. Use either config, but the Docker BUILD CONTEXT
-# must be the monorepo root (where package.json + turbo.json live), not apps/api.
+# fly.toml app configuration file generated for new-native-app on 2026-05-06T10:53:33Z
 #
-# Correct — from repo root:
-#   fly deploy --config fly.api.toml
-#   fly deploy . --config apps/api/fly.toml
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
-# Correct — from apps/api directory:
-#   fly deploy .. --config fly.api.toml
-#
-# Wrong (doubles paths to apps/api/apps/api/Dockerfile):
-#   fly deploy apps/api
-#   cd apps/api && fly deploy --config fly.toml
 
-app = "new-native-app-api"
-primary_region = "ams"
+app = 'new-native-app'
+primary_region = 'ams'
 
 [build]
-  dockerfile = "apps/api/Dockerfile"
+  dockerfile = 'apps/api/Dockerfile'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
   [[http_service.checks]]
-    interval = "15s"
-    timeout = "2s"
-    grace_period = "10s"
-    method = "GET"
-    path = "/"
+    interval = '15s'
+    timeout = '2s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/'
 
 [[vm]]
-  memory = "512mb"
+  memory = '512mb'
+  cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 512
