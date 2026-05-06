@@ -1,6 +1,24 @@
 {
   "name": "my-monorepo",
+  "version": "1.0.0",
   "private": true,
+  "description": "This Turborepo starter is maintained by the Turborepo core team.",
+  "homepage": "https://github.com/Achrafbennanizia/New_native_app#readme",
+  "bugs": {
+    "url": "https://github.com/Achrafbennanizia/New_native_app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Achrafbennanizia/New_native_app.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -10,7 +28,11 @@
     "android": "npm run android --workspace=mobile",
     "ios": "npm run ios --workspace=mobile",
     "start": "npm run start --workspace=mobile",
-    "db:studio": "npx prisma studio --schema packages/db/schema.prisma"
+    "db:studio": "npx prisma studio --schema packages/db/schema.prisma",
+    "db:migrate": "npx prisma migrate dev --schema packages/db/schema.prisma"
+  },
+  "dependencies": {
+    "react": "^19.2.3"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
@@ -20,12 +42,5 @@
   "engines": {
     "node": ">=18"
   },
-  "packageManager": "npm@11.6.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "dependencies": {
-    "react": "^19.2.3"
-  }
+  "packageManager": "npm@11.6.0"
 }

@@ -1,0 +1,3 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace /Users/achraf/pro/New_native_app/apps/app/ios/mobile.xcworkspace -configuration Debug -scheme mobile -destination id=5D24D650-A1BF-4972-A5EF-6B063BE508AD clean build
+

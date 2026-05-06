@@ -3,8 +3,9 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { usePosts, timeAgo } from '../../App';
 
 export default function PostDetailScreen({ navigation, route }: any) {
-  const { posts, deletePost, isDark } = usePosts();
+  const { posts, deletePost, isDark, user } = usePosts();
   const post = posts.find((p: any) => p.id === route.params.postId);
+  const canManage = user && post && Number(post.userId) === user.id;
 
   if (!post) {
     return (
@@ -15,14 +16,22 @@ export default function PostDetailScreen({ navigation, route }: any) {
   }
 
   const handleDelete = () => {
+    if (!canManage) {
+      Alert.alert('Not allowed', 'You can only delete your own posts.');
+      return;
+    }
     Alert.alert('Delete Post', 'Are you sure you want to delete this post?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',
         style: 'destructive',
-        onPress: () => {
-          deletePost(post.id);
-          navigation.goBack();
+        onPress: async () => {
+          try {
+            navigation.goBack();
+            await deletePost(post.id);
+          } catch (e) {
+            Alert.alert('Error', e instanceof Error ? e.message : 'Could not delete');
+          }
         },
       },
     ]);
@@ -47,16 +56,13 @@ export default function PostDetailScreen({ navigation, route }: any) {
 
       <Text style={[styles.body, isDark && styles.textDark]}>{post.body}</Text>
 
-      <TouchableOpacity
-        style={styles.editButton}
-        onPress={() => navigation.navigate('PostForm', { postId: post.id })}
-      >
-        <Text style={styles.buttonText}>Edit Post</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
-        <Text style={styles.buttonText}>Delete Post</Text>
-      </TouchableOpacity>
+      {canManage ? (
+        <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+          <Text style={styles.buttonText}>Delete Post</Text>
+        </TouchableOpacity>
+      ) : (
+        <Text style={[styles.hint, isDark && styles.metaDark]}>Only the author can delete this post.</Text>
+      )}
     </ScrollView>
   );
 }
@@ -81,13 +87,7 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 13, color: '#000' },
   body: { fontSize: 15, marginTop: 14, lineHeight: 22, color: '#000' },
   textDark: { color: '#fff' },
-  editButton: {
-    backgroundColor: '#c0392b',
-    borderRadius: 6,
-    padding: 14,
-    alignItems: 'center',
-    marginTop: 30,
-  },
+  hint: { fontSize: 13, color: '#888', marginTop: 16, fontStyle: 'italic' },
   deleteButton: {
     backgroundColor: '#e74c3c',
     borderRadius: 6,

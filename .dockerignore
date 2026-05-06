@@ -1,0 +1,24 @@
+# dependencies & caches
+node_modules
+**/.turbo
+**/dist
+npm-debug.log
+
+# git & IDE
+.git
+.github
+.cursor
+.idea
+.vscode
+
+# mobile app (not needed for API image)
+apps/app
+
+# local DB & env
+**/*.db
+**/.env
+**/.env.*
+!**/.env.example
+
+# misc
+.DS_Store

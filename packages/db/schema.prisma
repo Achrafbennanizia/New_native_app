@@ -1,13 +1,28 @@
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider = "prisma-client-js"
 }
 
-model Post { 
-  id        Int     @id @default(autoincrement()) 
+model User {
+  id           Int     @id @default(autoincrement())
+  email        String  @unique
+  displayName  String
+  passwordHash String
+  posts        Post[]
+}
+
+model Post {
+  id        Int     @id @default(autoincrement())
   title     String
-  published Boolean @default(true) 
-} 
+  author    String  @default("")
+  body      String  @default("")
+  tags      String  @default("")
+  date      String  @default("")
+  published Boolean @default(true)
+  userId    Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -3,18 +3,36 @@ import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react
 import { usePosts, timeAgo } from '../../App';
 
 export default function PostListScreen({ navigation }: any) {
-  const { posts, deletePost, isDark } = usePosts();
+  const { posts, deletePost, isDark, user, refreshPosts } = usePosts();
   const [refreshing, setRefreshing] = useState(false);
 
-  const onRefresh = () => {
+  const onRefresh = async () => {
     setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 500);
+    try {
+      await refreshPosts();
+    } finally {
+      setRefreshing(false);
+    }
   };
 
-  const handleLongPress = (id: string) => {
+  const handleLongPress = (item: any) => {
+    if (!user || Number(item.userId) !== user.id) {
+      Alert.alert('Not allowed', 'You can only delete your own posts.');
+      return;
+    }
     Alert.alert('Delete Post', 'Are you sure?', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => deletePost(id) },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deletePost(item.id);
+          } catch (e) {
+            Alert.alert('Error', e instanceof Error ? e.message : 'Could not delete');
+          }
+        },
+      },
     ]);
   };
 
@@ -35,16 +53,16 @@ export default function PostListScreen({ navigation }: any) {
         refreshing={refreshing}
         onRefresh={onRefresh}
         renderItem={({ item }: any) => (
-            <TouchableOpacity
-              style={[styles.row, isDark && styles.rowDark]}
-              onPress={() => navigation.navigate('PostDetail', { postId: item.id })}
-              onLongPress={() => handleLongPress(item.id)}
-            >
-              <Text style={[styles.title, isDark && styles.textDark]}>{item.title}</Text>
-              <Text style={[styles.subtitle, isDark && styles.hintDark]}>
-                {item.author} · {timeAgo(item.date)}
-              </Text>
-            </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.row, isDark && styles.rowDark]}
+            onPress={() => navigation.navigate('PostDetail', { postId: item.id })}
+            onLongPress={() => handleLongPress(item)}
+          >
+            <Text style={[styles.title, isDark && styles.textDark]}>{item.title}</Text>
+            <Text style={[styles.subtitle, isDark && styles.hintDark]}>
+              {item.author} · {timeAgo(item.date)}
+            </Text>
+          </TouchableOpacity>
         )}
       />
     </View>

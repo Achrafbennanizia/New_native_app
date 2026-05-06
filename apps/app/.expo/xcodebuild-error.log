@@ -1,0 +1,6 @@
+2026-05-05 18:49:11.759 xcodebuild[18783:1895218] Writing error result bundle to /var/folders/0l/tvv1f3rd5tn_jjv01ddy75d80000gn/T/ResultBundle_2026-05-05_18-49-0011.xcresult
+xcodebuild: error: Unable to find a destination matching the provided destination specifier:
+		{ id:5D24D650-A1BF-4972-A5EF-6B063BE508AD }
+
+	Ineligible destinations for the "mobile" scheme:
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device, error:iOS 26.4 is not installed. Please download and install the platform from Xcode > Settings > Components. }

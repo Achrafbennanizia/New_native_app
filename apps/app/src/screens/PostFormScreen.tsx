@@ -4,27 +4,19 @@ import { usePosts } from '../../App';
 
 const MAX_BODY = 500;
 
-export default function PostFormScreen({ navigation, route }: any) {
-  const { posts, addPost, updatePost, isDark } = usePosts();
-  const postId = route.params?.postId;
-  const existing = postId ? posts.find((p: any) => p.id === postId) : undefined;
+export default function PostFormScreen({ navigation }: any) {
+  const { addPost, isDark } = usePosts();
 
-  const [title, setTitle] = useState(existing?.title ?? '');
-  const [author, setAuthor] = useState(existing?.author ?? '');
-  const [body, setBody] = useState(existing?.body ?? '');
-  const [tags, setTags] = useState(existing?.tags?.join(', ') ?? '');
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [tags, setTags] = useState('');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const trimmedTitle = title.trim();
-    const trimmedAuthor = author.trim();
     const trimmedBody = body.trim();
 
     if (trimmedTitle.length < 3) {
       Alert.alert('Validation', 'Title must be at least 3 characters.');
-      return;
-    }
-    if (trimmedAuthor.length < 3) {
-      Alert.alert('Validation', 'Author must be at least 3 characters.');
       return;
     }
     if (!trimmedBody) {
@@ -38,21 +30,22 @@ export default function PostFormScreen({ navigation, route }: any) {
 
     const data = {
       title: trimmedTitle,
-      author: trimmedAuthor,
       body: trimmedBody,
-      tags: tags.split(',').map((t: any) => t.trim()).filter(Boolean),
+      tags: tags.split(',').map((t: string) => t.trim()).filter(Boolean),
     };
 
-    if (existing) {
-      updatePost(existing.id, data);
-    } else {
-      addPost(data);
+    try {
+      await addPost(data);
+      navigation.goBack();
+    } catch (e) {
+      Alert.alert('Error', e instanceof Error ? e.message : 'Could not create post');
     }
-    navigation.goBack();
   };
 
   return (
     <ScrollView style={[styles.container, isDark && styles.containerDark]} contentContainerStyle={styles.content}>
+      <Text style={[styles.hint, isDark && styles.metaDark]}>Author is your account display name.</Text>
+
       <Text style={[styles.label, isDark && styles.textDark]}>Title</Text>
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
@@ -60,15 +53,6 @@ export default function PostFormScreen({ navigation, route }: any) {
         onChangeText={setTitle}
         placeholderTextColor={isDark ? '#888' : '#aaa'}
         placeholder="Post title"
-      />
-
-      <Text style={[styles.label, isDark && styles.textDark]}>Author</Text>
-      <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
-        value={author}
-        onChangeText={setAuthor}
-        placeholderTextColor={isDark ? '#888' : '#aaa'}
-        placeholder="Author name"
       />
 
       <View style={styles.labelRow}>
@@ -97,9 +81,7 @@ export default function PostFormScreen({ navigation, route }: any) {
       />
 
       <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-        <Text style={styles.buttonText}>
-          {existing ? 'Save Changes' : 'Create Post'}
-        </Text>
+        <Text style={styles.buttonText}>Create Post</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -109,6 +91,8 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   containerDark: { backgroundColor: '#1c1c1e' },
   content: { padding: 16 },
+  hint: { fontSize: 13, color: '#666', marginBottom: 8 },
+  metaDark: { color: '#aaa' },
   label: { fontSize: 14, fontWeight: '600', marginTop: 12, marginBottom: 4, color: '#000' },
   textDark: { color: '#fff' },
   labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
